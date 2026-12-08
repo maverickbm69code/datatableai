@@ -216,6 +216,105 @@
   }
 }
 
+/* Long-form content (guides, service details, legal pages). */
+@layer components {
+  .prose-dt {
+    @apply max-w-[46rem] text-[16.5px] leading-[1.7] text-foreground;
+  }
+
+  .prose-dt > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-dt h2 {
+    @apply mt-14 text-balance font-display text-[clamp(1.5rem,2.8vw,2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-foreground;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose-dt h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-dt h3 {
+    @apply mt-9 font-display text-[19px] font-semibold tracking-[-0.02em] text-foreground;
+  }
+
+  .prose-dt p,
+  .prose-dt li {
+    @apply text-pretty;
+  }
+
+  .prose-dt a {
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+
+  .prose-dt strong {
+    @apply font-semibold text-foreground;
+  }
+
+  .prose-dt ul,
+  .prose-dt ol {
+    @apply flex flex-col gap-2 pl-6;
+  }
+
+  .prose-dt ul {
+    list-style: disc;
+  }
+
+  .prose-dt ol {
+    list-style: decimal;
+  }
+
+  .prose-dt li::marker {
+    color: hsl(var(--primary));
+  }
+
+  .prose-dt .formula {
+    @apply rounded-md border border-primary-soft-strong bg-primary-soft px-5 py-4 font-mono text-[14.5px] leading-relaxed text-accent-foreground;
+  }
+
+  .prose-dt .example {
+    @apply rounded-lg border border-border bg-card px-6 py-5 shadow-card;
+  }
+
+  .prose-dt .example-title {
+    @apply font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-primary;
+  }
+
+  .prose-dt .example ul {
+    @apply mt-3 gap-1.5 text-[15.5px];
+  }
+
+  .prose-dt .table-wrap {
+    @apply overflow-x-auto rounded-lg border border-border bg-card shadow-card;
+  }
+
+  .prose-dt table {
+    @apply w-full border-collapse text-left text-[15px];
+  }
+
+  .prose-dt caption {
+    @apply px-5 pt-4 text-left font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted-foreground;
+  }
+
+  .prose-dt th,
+  .prose-dt td {
+    @apply border-b border-border px-5 py-3 align-top;
+  }
+
+  .prose-dt thead th {
+    @apply font-display font-semibold text-foreground;
+  }
+
+  .prose-dt tbody th {
+    @apply font-medium text-foreground;
+  }
+
+  .prose-dt tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
 @layer components {
   .btn-shimmer {
     position: relative;

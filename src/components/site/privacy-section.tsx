@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/site/section-heading";
-import { useCopy } from "@/lib/i18n";
+import { useCopy, useLang } from "@/lib/i18n";
+import { pathFor } from "@/lib/routes";
 
 type Commitment = {
   title: string;
@@ -44,12 +45,18 @@ const COMMITMENTS_EN: Commitment[] = [
 ];
 
 const COPY = {
-  fr: { items: COMMITMENTS_FR, eyebrow: "Confidentialité", title: "Vos chiffres restent les vôtres." },
-  en: { items: COMMITMENTS_EN, eyebrow: "Privacy", title: "Your numbers stay yours." },
+  fr: {
+    items: COMMITMENTS_FR,
+    eyebrow: "Confidentialité",
+    title: "Vos chiffres restent les vôtres.",
+    policy: "Lire la politique de confidentialité",
+  },
+  en: { items: COMMITMENTS_EN, eyebrow: "Privacy", title: "Your numbers stay yours.", policy: "Read our privacy policy" },
 };
 
 export function PrivacySection() {
   const t = useCopy(COPY);
+  const lang = useLang();
   return (
     <section id="confidentialite" className="py-20 md:py-28">
       <div className="shell">
@@ -77,6 +84,11 @@ export function PrivacySection() {
             </Reveal>
           ))}
         </ul>
+        <p className="mt-12 text-[15px]">
+          <a href={pathFor("privacy", lang)} className="font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-primary">
+            {t.policy}
+          </a>
+        </p>
       </div>
     </section>
   );

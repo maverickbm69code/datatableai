@@ -1,11 +1,12 @@
-import Index from "./pages/Index";
+import { PUBLIC_PAGES } from "./pages/page-registry";
 
 export const routers = [
-  {
-    path: "/",
-    name: "home",
-    element: <Index />,
-  },
+  // Public pages in French ("/...") and English ("/en/..."), see src/lib/routes.ts.
+  ...PUBLIC_PAGES.map((page) => ({
+    path: page.path,
+    name: `${page.key}-${page.lang}`,
+    element: page.element,
+  })),
   {
     path: "/admin",
     name: "admin",
