@@ -6,19 +6,24 @@ import { LanguageSwitcher } from "@/components/site/language-switcher";
 import { DatableWordmark } from "@/components/site/logo-mark";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { Button } from "@/components/ui/button";
-import { useCopy } from "@/lib/i18n";
+import { useCopy, useLang } from "@/lib/i18n";
 import { EASE_OUT } from "@/lib/motion";
+import { contactHref, useCurrentPage } from "@/lib/page-context";
+import { pathFor, type RouteKey } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+
+type NavItem = { key: RouteKey; label: string };
 
 const COPY = {
   fr: {
     nav: [
-      { href: "#service", label: "Le service" },
-      { href: "#rythme", label: "Le rythme" },
-      { href: "#offres", label: "Offres et prix" },
-      { href: "#confidentialite", label: "Confidentialité" },
-    ],
-    home: "Datable, retour en haut de page",
+      { key: "services", label: "Services" },
+      { key: "pricing", label: "Tarifs" },
+      { key: "blog", label: "Guides" },
+      { key: "faq", label: "FAQ" },
+      { key: "about", label: "À propos" },
+    ] as NavItem[],
+    home: "DaTable, page d'accueil",
     mainNav: "Navigation principale",
     mobileNav: "Navigation mobile",
     cta: "Être contacté",
@@ -27,12 +32,13 @@ const COPY = {
   },
   en: {
     nav: [
-      { href: "#service", label: "The service" },
-      { href: "#rythme", label: "The rhythm" },
-      { href: "#offres", label: "Pricing" },
-      { href: "#confidentialite", label: "Privacy" },
-    ],
-    home: "Datable, back to top",
+      { key: "services", label: "Services" },
+      { key: "pricing", label: "Pricing" },
+      { key: "blog", label: "Guides" },
+      { key: "faq", label: "FAQ" },
+      { key: "about", label: "About" },
+    ] as NavItem[],
+    home: "DaTable, home page",
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     cta: "Contact me",
@@ -41,10 +47,22 @@ const COPY = {
   },
 };
 
+/** "Services" stays highlighted on each service page, "Guides" on each guide. */
+function isActive(item: RouteKey, page: RouteKey) {
+  if (item === page) return true;
+  if (item === "services") return page.startsWith("service-");
+  if (item === "blog") return page.startsWith("guide-");
+  return false;
+}
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const t = useCopy(COPY);
+  const lang = useLang();
+  const page = useCurrentPage();
+  const cta = contactHref(page, lang);
+  const nav = t.nav.map((item) => ({ ...item, href: pathFor(item.key, lang) }));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -75,16 +93,17 @@ export function SiteHeader() {
           scrolled ? "h-14" : "h-16",
         )}
       >
-        <a href="#hero" className="rounded-sm" aria-label={t.home}>
+        <a href={pathFor("home", lang)} className="rounded-sm" aria-label={t.home}>
           <DatableWordmark />
         </a>
 
         <nav aria-label={t.mainNav} className="hidden items-center gap-1 lg:flex">
-          {t.nav.map((item) => (
+          {nav.map((item) => (
             <a
-              key={item.href}
+              key={item.key}
               href={item.href}
-              className="rounded-sm px-3 py-2 text-[14px] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
+              aria-current={isActive(item.key, page) ? "page" : undefined}
+              className="rounded-sm px-3 py-2 text-[14px] font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground"
             >
               {item.label}
             </a>
@@ -94,7 +113,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#contact">{t.cta}</a>
+            <a href={cta}>{t.cta}</a>
           </Button>
           <button
             type="button"
@@ -121,9 +140,9 @@ export function SiteHeader() {
             className="absolute inset-x-0 top-full border-b border-border bg-background px-5 pb-6 pt-2 shadow-card lg:hidden"
           >
             <nav aria-label={t.mobileNav} className="flex flex-col">
-              {t.nav.map((item) => (
+              {nav.map((item) => (
                 <a
-                  key={item.href}
+                  key={item.key}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="border-b border-border py-4 font-display text-lg font-semibold tracking-[-0.02em] text-foreground"
@@ -133,7 +152,7 @@ export function SiteHeader() {
               ))}
             </nav>
             <Button asChild size="lg" className="mt-6 w-full">
-              <a href="#contact" onClick={() => setMenuOpen(false)}>
+              <a href={cta} onClick={() => setMenuOpen(false)}>
                 {t.cta}
               </a>
             </Button>

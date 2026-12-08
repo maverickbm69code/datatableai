@@ -6,8 +6,10 @@ import { useRef, type MouseEvent, type ReactNode } from "react";
 import { CountUp } from "@/components/motion/count-up";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Button } from "@/components/ui/button";
-import { useCopy } from "@/lib/i18n";
+import { useCopy, useLang, type Lang } from "@/lib/i18n";
+import { PLAN_INCLUDED, PLANS, type PlanId } from "@/lib/offers";
 import { EASE_OUT } from "@/lib/motion";
+import { pathFor } from "@/lib/routes";
 import { selectOffer } from "@/lib/selected-offer";
 import { cn } from "@/lib/utils";
 
@@ -20,27 +22,28 @@ type Offer = {
   cta: string;
 };
 
-const OFFERS_FR: Offer[] = [
-  { id: "coffee-shop", name: "Coffee Shop", icon: Coffee, audience: "Coffee shops et salons de thé.", price: 199, cta: "Choisir" },
-  { id: "restaurant", name: "Restaurant", icon: UtensilsCrossed, audience: "Restaurants indépendants.", price: 299, cta: "Choisir" },
-  { id: "brasserie", name: "Brasserie", icon: BarChart3, audience: "Établissements à forte activité.", price: 449, cta: "Choisir" },
-  { id: "gastronomique", name: "Gastronomique", icon: Star, audience: "Tables gastronomiques et étoilées.", price: 699, cta: "Choisir" },
-];
+const ICONS: Record<PlanId, LucideIcon> = {
+  "coffee-shop": Coffee,
+  restaurant: UtensilsCrossed,
+  brasserie: BarChart3,
+  gastronomique: Star,
+};
 
-const OFFERS_EN: Offer[] = [
-  { ...OFFERS_FR[0], audience: "Coffee shops and tea rooms.", cta: "Choose" },
-  { ...OFFERS_FR[1], audience: "Independent restaurants.", cta: "Choose" },
-  { ...OFFERS_FR[2], name: "High-Volume", audience: "Busy, high-volume venues.", cta: "Choose" },
-  { ...OFFERS_FR[3], name: "Fine Dining", audience: "Fine dining and starred restaurants.", cta: "Choose" },
-];
-
-const INCLUDED_FR = ["Message quotidien", "Rapport mensuel", "Une visite par mois"];
-const INCLUDED_EN = ["Daily message", "Monthly report", "One visit a month"];
+function offersFor(lang: Lang, cta: string): Offer[] {
+  return PLANS.map((plan) => ({
+    id: plan.id,
+    name: plan.name[lang],
+    icon: ICONS[plan.id],
+    audience: plan.audience[lang],
+    price: plan.price,
+    cta,
+  }));
+}
 
 const COPY = {
   fr: {
-    offers: OFFERS_FR,
-    included: INCLUDED_FR,
+    offers: offersFor("fr", "Choisir"),
+    included: PLAN_INCLUDED.fr,
     eyebrow: "Offres et prix",
     title: "Un prix clair, selon votre établissement.",
     description: "Prix HT par mois et par établissement.",
@@ -49,10 +52,11 @@ const COPY = {
     freeCta: "Être contacté",
     commitment: "Engagement 6 ou 12 mois, au choix.",
     perMonth: "HT / mois",
+    compare: "Comparer les formules en détail",
   },
   en: {
-    offers: OFFERS_EN,
-    included: INCLUDED_EN,
+    offers: offersFor("en", "Choose"),
+    included: PLAN_INCLUDED.en,
     eyebrow: "Plans & pricing",
     title: "Clear pricing, based on your venue.",
     description: "Monthly price per location, excluding tax.",
@@ -61,6 +65,7 @@ const COPY = {
     freeCta: "Contact me",
     commitment: "6- or 12-month term, your choice.",
     perMonth: "/ month",
+    compare: "Compare the plans in detail",
   },
 };
 
@@ -181,6 +186,7 @@ function OfferCard({ offer, index, perMonth, included }: { offer: Offer; index: 
 
 export function OffersSection() {
   const t = useCopy(COPY);
+  const lang = useLang();
   return (
     <section id="offres" className="py-20 md:py-28">
       <div className="shell">
@@ -234,6 +240,11 @@ export function OffersSection() {
           <p className="flex items-center justify-center gap-2.5 text-center text-[14px] leading-snug text-muted-foreground">
             <CalendarCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <span>{t.commitment}</span>
+          </p>
+          <p className="mt-3 text-center text-[14px]">
+            <a href={pathFor("pricing", lang)} className="font-medium text-foreground underline decoration-border-strong underline-offset-4 hover:text-primary">
+              {t.compare}
+            </a>
           </p>
         </Replay>
       </div>

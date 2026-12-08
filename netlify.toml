@@ -2,6 +2,15 @@
   command = "pnpm run build"
   publish = "dist"
 
+# The English site moved from "/?lang=en" to real URLs under "/en/".
+# Only "lang=en" is matched, so "/" itself never redirects.
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 301
+  force = true
+  query = { lang = "en" }
+
 # The admin page is a client-side route: serve the app shell for it.
 # Unknown URLs keep returning a real 404 so search engines never index them.
 [[redirects]]
@@ -50,6 +59,11 @@
 
 [[headers]]
   for = "/robots.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/llms.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
 

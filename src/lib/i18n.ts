@@ -2,98 +2,26 @@ import { useSyncExternalStore } from "react";
 
 export type Lang = "fr" | "en";
 
-const STORAGE_KEY = "datable-lang";
-const SITE_URL = "https://datableia.com";
 const listeners = new Set<() => void>();
 
-function isLang(value: unknown): value is Lang {
-  return value === "fr" || value === "en";
-}
-
 /**
- * Picks the visitor's language, in order of priority:
- * 1. `?lang=en` / `?lang=fr` in the URL (shareable links),
- * 2. the choice saved from the language switcher,
- * 3. the browser's preferred languages (first French or English match),
- * 4. English for everyone else, since the site is French-first only for French speakers.
- * Search and AI crawlers always get French at "/" so the indexed page matches its
- * canonical URL; the English version is indexed separately at "/?lang=en".
+ * The language comes from the URL only: "/en/..." is English, everything else is
+ * French. Each language has its own indexable URLs (with hreflang), so crawlers and
+ * visitors always get the version that matches the address they opened.
  */
-const CRAWLER_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|chatgpt|perplexity|lighthouse/i;
-
-function langFromUrl(): Lang | null {
-  try {
-    const fromUrl = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
-    return isLang(fromUrl) ? fromUrl : null;
-  } catch {
-    return null;
-  }
+export function langFromPath(pathname: string): Lang {
+  return /^\/en(\/|$)/.test(pathname) ? "en" : "fr";
 }
 
-function detectLang(): Lang {
-  if (typeof window === "undefined") return "fr";
-  const fromUrl = langFromUrl();
-  if (fromUrl) return fromUrl;
-  if (CRAWLER_UA.test(navigator.userAgent ?? "")) return "fr";
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (isLang(saved)) return saved;
-  } catch {
-    /* storage unavailable */
-  }
-  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
-  for (const tag of preferred) {
-    const base = tag?.toLowerCase().split("-")[0];
-    if (isLang(base)) return base;
-  }
-  return "en";
+let current: Lang = typeof window === "undefined" ? "fr" : langFromPath(window.location.pathname);
+
+if (typeof document !== "undefined") {
+  document.documentElement.lang = current;
 }
 
-let current: Lang = detectLang();
-
-const META: Record<Lang, { title: string; description: string; locale: string }> = {
-  fr: {
-    title: "DaTable | Intelligence et rentabilité pour les restaurateurs",
-    description:
-      "Pilotez la rentabilité de votre restaurant avec DaTable : analyse des ventes, veille concurrentielle et plan d'action, entre IA et accompagnement humain.",
-    locale: "fr_FR",
-  },
-  en: {
-    title: "DaTable | Intelligence and profitability for restaurant owners",
-    description:
-      "Run a more profitable restaurant with DaTable: sales analytics, competitor monitoring and a clear action plan, combining AI with hands-on human support.",
-    locale: "en_US",
-  },
-};
-
-function applyDocument(lang: Lang) {
-  if (typeof document === "undefined") return;
-  const meta = META[lang];
-  document.documentElement.lang = lang;
-  document.title = meta.title;
-  document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
-  document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
-  document.querySelector('meta[property="og:description"]')?.setAttribute("content", meta.description);
-  document.querySelector('meta[property="og:locale"]')?.setAttribute("content", meta.locale);
-  document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", meta.title);
-  document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", meta.description);
-  // Only explicit "?lang=" URLs are self-canonical; "/" always points to itself.
-  const url = langFromUrl() === "en" ? `${SITE_URL}/?lang=en` : `${SITE_URL}/`;
-  document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
-  document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-}
-
-applyDocument(current);
-
-export function setLang(lang: Lang) {
-  if (lang === current) return;
+/** Build-time only: the prerender script sets the language before rendering each page. */
+export function setRenderLang(lang: Lang) {
   current = lang;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, lang);
-  } catch {
-    /* storage unavailable */
-  }
-  applyDocument(lang);
   listeners.forEach((listener) => listener());
 }
 
@@ -109,7 +37,7 @@ function subscribe(listener: () => void) {
 }
 
 export function useLang(): Lang {
-  return useSyncExternalStore(subscribe, () => current, () => "fr");
+  return useSyncExternalStore(subscribe, () => current, () => current);
 }
 
 /** Returns the copy for the active language from a `{ fr, en }` dictionary. */

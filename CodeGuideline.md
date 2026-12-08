@@ -33,7 +33,12 @@ project-root/
   - *Each page should have its own subdirectory if it contains more than a single file or has related logic/components.*
 - **src/App.tsx**: Sets up global providers.
 - **src/router.tsx**: Sets up routing.
-- **src/entry-prerender.tsx**: Build-time only. Server-renders the home page; `scripts/prerender.mjs` injects it into `dist/index.html` after `vite build` so crawlers without JavaScript can read the content.
+- **src/entry-prerender.tsx**: Build-time only. Server-renders every public page; `scripts/prerender.mjs` writes one static HTML file per URL (FR and EN) after `vite build`, each with its own `<html lang>`, title, description, canonical, hreflang and JSON-LD (replacing the `<!-- SEO:START -->…<!-- SEO:END -->` block of `index.html`), plus `sitemap.xml` and `llms.txt`. A prerender failure fails the build.
+- **src/lib/routes.ts**: Single source of truth for every public URL in both languages (`/` French, `/en/` English). The language is read from the URL (`src/lib/i18n.ts`).
+- **src/lib/seo.ts**: Head tags, JSON-LD (Organization, WebSite, SoftwareApplication, FAQPage, BreadcrumbList, Article, Service), sitemap and llms.txt builders.
+- **src/content/**: Editorial content of the internal pages (`meta.ts` titles and descriptions, `services.ts`, `faq.ts`, `guides.ts`, `legal.ts`). Strings accept `[label](/path)` links and `**bold**`.
+- **src/pages/page-registry.tsx**: Maps each route key to its page component; used by both the router and the prerender.
+- **src/components/page/**: Building blocks of internal pages (page shell, hero, breadcrumbs, contact block, FAQ list, content blocks).
 - **src/main.tsx**: Application entry point. Wraps the app in the top-level error boundary and reports caught errors through `src/lib/report-caught-error.ts`.
 - **src/setup.ts**: Side-effect imports that must run before the app renders (for example the i18n runtime injected by the `enter_i18n` skill). `src/main.tsx` is platform-managed: add such imports here instead.
 
@@ -78,14 +83,19 @@ Whenever a new module (such as a component, hook, or utility) or a new page is a
 - **Add utility functions to `src/lib/`.**
 - **Group related utilities in the same file or subdirectory if needed.**
 
-### 5. Adding Multi-language Support
+### 5. Adding a Public Page
+
+- Add its URLs to `ROUTES` in `src/lib/routes.ts`, its title and description to `src/content/meta.ts`, and its component to `src/pages/page-registry.tsx`. The route, hreflang, sitemap and llms.txt follow automatically.
+- Use plain `<a href>` links between public pages: each URL is a separate static HTML file.
+
+### 6. Adding Multi-language Support
 
 - **This template has no i18n by default.** Do not install i18next or hand-write locale files, `i18n.config.json`, or `src/i18n/`.
 - **Call the `i18n_enable` tool** when the user needs more than one language. After approval, the built-in `enter_i18n` skill injects the i18n runtime and owns all later language work.
 
-### 6. Updating Page Metadata (SEO & Social Sharing)
+### 7. Updating Page Metadata (SEO & Social Sharing)
 
-- **Site-level metadata lives in the `<head>` of `index.html`.** The `og:*` and `twitter:*` tags ship with Enter platform defaults and are what link previews (WhatsApp, X, Slack, etc.) display.
+- **Per-page metadata (title, description, canonical, hreflang, Open Graph, JSON-LD) is generated from `src/content/meta.ts` and `src/lib/seo.ts`**; only site-wide tags (icons, fonts, robots) live in `index.html`. The `og:*` and `twitter:*` tags ship with Enter platform defaults and are what link previews (WhatsApp, X, Slack, etc.) display.
 - **Whenever you change `<title>` or `<meta name="description">`, update `og:title` / `og:description` / `og:image:alt` and `twitter:title` / `twitter:description` to match.**
 - **`og:image` / `twitter:image` must be absolute URLs**, because link-preview crawlers do not resolve relative paths. The default points to the Enter share image (1200×630); when the project has its own preview image, replace both with its absolute URL and keep `og:image:width` / `og:image:height` accurate.
 

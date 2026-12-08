@@ -42,7 +42,7 @@ export async function submitLead(
 ): Promise<SubmitLeadResult> {
   const body = new URLSearchParams({
     "form-name": "lead",
-    subject: `Nouveau lead Datable : ${email}`,
+    subject: `Nouveau lead DaTable : ${email}`,
     source: SOURCE_LABELS[source],
     offer: offer ? offerLabel(offer, lang) : "",
     email,
