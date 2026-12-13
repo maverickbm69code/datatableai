@@ -1,3 +1,4 @@
+import { BookingPopup, BookingSection } from "@/components/site/booking-section";
 import { CutleryDivider } from "@/components/site/cutlery-divider";
 import { HeroSection } from "@/components/site/hero-section";
 import { OffersSection } from "@/components/site/offers-section";
@@ -21,8 +22,11 @@ const Index = () => {
         <OffersSection />
         <CutleryDivider />
         <PrivacySection />
+        <CutleryDivider />
+        <BookingSection />
       </main>
       <SiteFooter />
+      <BookingPopup />
     </div>
   );
 };
