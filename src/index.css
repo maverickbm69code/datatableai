@@ -1,0 +1,255 @@
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Charte DaTable : canaux RGB (R G B) */
+    --cream: 246 243 236; /* #F6F3EC */
+    --paper: 255 253 249; /* cartes sur fond crème */
+    --ticket: 251 243 229; /* #FBF3E5 ticket de caisse */
+    --navy: 14 19 47; /* #0E132F */
+    --navy-2: 9 13 34;
+    --navy-line: 43 50 92;
+    --indigo: 75 79 240; /* #4B4FF0 */
+    --indigo-deep: 55 59 205; /* survol : contraste AA du texte blanc */
+    --indigo-pale: 236 236 253; /* #ECECFD */
+    --indigo-soft: 171 174 255; /* indigo lisible sur marine */
+    --orange: 232 118 58; /* #E8763A : accent rare, jamais du texte sur crème */
+    --muted: 76 80 102; /* texte secondaire, 7:1 sur crème */
+    --ok: 21 128 84;
+  }
+
+  * {
+    @apply border-navy/10;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream font-sans text-[17px] leading-relaxed text-navy antialiased;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id],
+  [id].anchor {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background-color: rgb(var(--indigo) / 0.2);
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid rgb(var(--indigo));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-navy :where(a, button, input, summary, [tabindex]):focus-visible {
+    outline-color: rgb(var(--indigo-soft));
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-indigo;
+  }
+
+  .on-navy .eyebrow {
+    color: rgb(var(--indigo-soft));
+  }
+
+  .h2 {
+    @apply font-display text-[clamp(1.9rem,4.6vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em];
+  }
+
+  .lead {
+    @apply text-[clamp(1.05rem,1.8vw,1.2rem)] leading-relaxed text-muted;
+  }
+
+  .card {
+    @apply rounded-lg border border-navy/10 bg-paper shadow-card;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ticket de caisse : bord déchiré en bas */
+  .ticket {
+    position: relative;
+    background-color: rgb(var(--ticket));
+    color: rgb(var(--navy));
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 40px 80px -30px rgb(14 19 47 / 0.34), 0 10px 24px -14px rgb(14 19 47 / 0.18);
+  }
+
+  .ticket::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 10px;
+    background-color: rgb(var(--ticket));
+    -webkit-mask-image: radial-gradient(circle 5px at 6px 10px, transparent 4.6px, #000 5px);
+    mask-image: radial-gradient(circle 5px at 6px 10px, transparent 4.6px, #000 5px);
+    -webkit-mask-size: 12px 10px;
+    mask-size: 12px 10px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+  }
+
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      rgb(var(--indigo)) var(--fill, 50%),
+      rgb(var(--navy) / 0.14) var(--fill, 50%)
+    );
+  }
+  .range::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(var(--navy) / 0.14);
+  }
+  .range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(var(--indigo));
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 28px;
+    width: 28px;
+    margin-top: -10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid rgb(var(--indigo));
+    box-shadow: 0 2px 8px rgb(14 19 47 / 0.25);
+  }
+  .range::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid rgb(var(--indigo));
+    box-shadow: 0 2px 8px rgb(14 19 47 / 0.25);
+  }
+}
+
+@layer components {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Carte qui se soulève */
+    .hover-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px -20px rgb(14 19 47 / 0.32);
+      border-color: rgb(var(--indigo) / 0.55);
+    }
+    /* Ligne qui glisse */
+    .hover-slide {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .hover-slide:hover {
+      transform: translateX(6px);
+      background-color: rgb(var(--indigo-pale));
+      border-color: rgb(var(--indigo) / 0.45);
+    }
+    .hover-slide:hover .hover-pop {
+      transform: scale(1.18) rotate(-6deg);
+    }
+    .hover-pop {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Flèches des boutons et liens */
+    .group svg.lucide-arrow-right {
+      transition: transform 0.2s ease;
+    }
+    .group:hover svg.lucide-arrow-right {
+      transform: translateX(5px);
+    }
+    /* Logo D central */
+    .hub-logo {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .hub-logo:hover {
+      transform: scale(1.1) rotate(-8deg);
+      box-shadow: 0 0 0 10px rgb(var(--indigo) / 0.15), 0 20px 40px -12px rgb(75 79 240 / 0.5);
+    }
+    /* Logos clients : gris au repos, couleur et rebond au survol */
+    .ref-logo {
+      filter: grayscale(1);
+      opacity: 0.85;
+      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ref-logo:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: translateY(-3px) scale(1.08);
+    }
+    /* Soulignement animé des liens de navigation */
+    .nav-link {
+      background-image: linear-gradient(rgb(var(--indigo)), rgb(var(--indigo)));
+      background-repeat: no-repeat;
+      background-position: 12px calc(100% - 4px);
+      background-size: 0% 2px;
+      transition: background-size 0.25s ease, color 0.2s ease;
+    }
+    .nav-link:hover {
+      background-size: calc(100% - 24px) 2px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
