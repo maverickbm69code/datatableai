@@ -3,7 +3,7 @@ import type { Localized } from "@/content/types";
 /**
  * FAQ content. Rendered on /faq and serialized as FAQPage JSON-LD from the very
  * same strings, so the structured data always matches the visible text.
- * Answers only state what the site already promises; unknowns are [À COMPLÉTER].
+ * Answers only state what the site already promises.
  */
 export type FaqItem = { q: string; a: string };
 export type FaqGroup = { id: string; title: string; items: FaqItem[] };
@@ -24,7 +24,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "Que contient le message quotidien ?",
-          a: "Les chiffres de la veille, et quoi faire. Canal d'envoi : [À COMPLÉTER : e-mail, SMS ou messagerie].",
+          a: "Les chiffres de la veille, et quoi faire.",
         },
         {
           q: "Que contient le rapport mensuel ?",
@@ -42,23 +42,19 @@ export const FAQ: Localized<FaqGroup[]> = {
       items: [
         {
           q: "Quelles données de caisse utilisez-vous ?",
-          a: "Vos ventes de caisse : chiffre d'affaires par jour, par service et par plat, et ventes par collaborateur. Format et niveau de détail requis : [À COMPLÉTER].",
+          a: "Vos ventes de caisse : chiffre d'affaires par jour, par service et par plat, et ventes par collaborateur.",
         },
         {
           q: "Faut-il installer un logiciel ou changer de caisse ?",
           a: "Non. Il n'y a rien à installer : on organise avec vous l'export de vos ventes depuis votre caisse actuelle.",
         },
         {
-          q: "Ma caisse est-elle compatible avec DaTable ?",
-          a: "[À COMPLÉTER : liste des logiciels de caisse compatibles et procédure si la caisse n'est pas listée].",
-        },
-        {
           q: "Combien de temps prend la mise en place ?",
-          a: "Après votre demande, on vous recontacte sous 48 heures pour organiser l'export de vos ventes. Délai jusqu'au premier message quotidien : [À COMPLÉTER].",
+          a: "Après votre demande, on vous recontacte sous 48 heures pour organiser l'export de vos ventes.",
         },
         {
           q: "Où se déroulent les visites mensuelles ?",
-          a: "Chez vous, dans votre établissement. Zone géographique couverte : [À COMPLÉTER].",
+          a: "Chez vous, dans votre établissement.",
         },
       ],
     },
@@ -102,7 +98,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "Y a-t-il un engagement ?",
-          a: "Oui, un engagement de 6 ou 12 mois, au choix. Conditions de résiliation : [À COMPLÉTER].",
+          a: "Oui, un engagement de 6 ou 12 mois, au choix.",
         },
         {
           q: "Qu'est-ce qui est inclus dans chaque formule ?",
@@ -110,7 +106,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "J'ai plusieurs établissements, comment ça marche ?",
-          a: "Les prix s'entendent par établissement. Conditions pour plusieurs établissements : [À COMPLÉTER].",
+          a: "Les prix s'entendent par établissement.",
         },
       ],
     },
@@ -130,7 +126,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "What is in the daily message?",
-          a: "Yesterday's numbers, and what to do. Delivery channel: [À COMPLÉTER : email, text message or messaging app].",
+          a: "Yesterday's numbers, and what to do.",
         },
         {
           q: "What is in the monthly report?",
@@ -148,23 +144,19 @@ export const FAQ: Localized<FaqGroup[]> = {
       items: [
         {
           q: "Which POS data do you use?",
-          a: "Your point of sale sales data: sales by day, by shift and by menu item, plus sales per server. Required format and level of detail: [À COMPLÉTER].",
+          a: "Your point of sale sales data: sales by day, by shift and by menu item, plus sales per server.",
         },
         {
           q: "Do I need to install software or switch POS systems?",
           a: "No. There is nothing to install: we set up the sales export from the POS you already use.",
         },
         {
-          q: "Is my POS system compatible?",
-          a: "[À COMPLÉTER : list of compatible POS systems in the US and what happens if yours is not listed].",
-        },
-        {
           q: "How long does onboarding take?",
-          a: "Once you reach out, we get back to you within 48 hours to set up your POS sales export. Time to your first daily message: [À COMPLÉTER].",
+          a: "Once you reach out, we get back to you within 48 hours to set up your POS sales export.",
         },
         {
           q: "Where do the monthly visits take place?",
-          a: "At your restaurant. Areas currently covered: [À COMPLÉTER].",
+          a: "At your restaurant.",
         },
       ],
     },
@@ -208,7 +200,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "Is there a minimum term?",
-          a: "Yes, a 6- or 12-month term, your choice. Cancellation terms: [À COMPLÉTER].",
+          a: "Yes, a 6- or 12-month term, your choice.",
         },
         {
           q: "What is included in each plan?",
@@ -216,7 +208,7 @@ export const FAQ: Localized<FaqGroup[]> = {
         },
         {
           q: "I run several locations. How does it work?",
-          a: "Pricing is per location. Terms for multi-unit operators: [À COMPLÉTER].",
+          a: "Pricing is per location.",
         },
       ],
     },

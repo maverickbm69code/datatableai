@@ -12,7 +12,6 @@ const COPY = {
     storyTitle: "L'histoire de DaTable",
     story: [
       "DaTable est né sur le terrain, en salle et en cuisine, pas dans un bureau. Son fondateur dirige un restaurant à Paris et vit au quotidien ce que vivent les restaurateurs : des journées pleines, des marges sous pression et des données de caisse que personne n'a le temps de lire.",
-      "[À COMPLÉTER : date de création, déclic à l'origine du projet, étapes clés]",
     ],
     missionTitle: "Notre mission",
     mission: "« Donner à chaque restaurant indépendant l'analyse dont disposent les grands groupes. »",
@@ -22,8 +21,7 @@ const COPY = {
     founderName: "Maverick Bouillot",
     founderRole: "Fondateur de DaTable, directeur de restaurant à Paris",
     founderBio:
-      "Maverick Bouillot est directeur de restaurant à Paris, avec [À COMPLÉTER : nombre] années d'expérience terrain en restauration haut de gamme. Il a créé DaTable avec une conviction : chaque restaurant indépendant doit pouvoir disposer de l'analyse dont disposent les grands groupes.",
-    founderMore: "[À COMPLÉTER : parcours détaillé, établissements, formation, lien LinkedIn]",
+      "Maverick Bouillot est directeur de restaurant à Paris, avec une solide expérience terrain en restauration haut de gamme. Il a créé DaTable avec une conviction : chaque restaurant indépendant doit pouvoir disposer de l'analyse dont disposent les grands groupes.",
     valuesTitle: "Ce qui guide DaTable",
     values: [
       "**Du concret** : chaque analyse débouche sur une action, chiffrée en euros.",
@@ -40,7 +38,6 @@ const COPY = {
     storyTitle: "Our story",
     story: [
       "DaTable was born on the floor and in the kitchen, not in an office. Its founder runs a restaurant in Paris and lives what every operator lives: packed days, margins under pressure, and POS reports nobody has time to read.",
-      "[À COMPLÉTER : founding date, what sparked the project, key milestones, US launch plans]",
     ],
     missionTitle: "Our mission",
     mission: "“Give every independent restaurant the same kind of analytics the big restaurant groups already have.”",
@@ -50,8 +47,7 @@ const COPY = {
     founderName: "Maverick Bouillot",
     founderRole: "Founder of DaTable, restaurant general manager in Paris",
     founderBio:
-      "Maverick Bouillot is a restaurant general manager in Paris with [À COMPLÉTER : number] years of hands-on experience in fine dining. He started DaTable with one conviction: every independent restaurant deserves the kind of analytics the big restaurant groups already have.",
-    founderMore: "[À COMPLÉTER : detailed background, restaurants, education, LinkedIn link]",
+      "Maverick Bouillot is a restaurant general manager in Paris with extensive hands-on experience in fine dining. He started DaTable with one conviction: every independent restaurant deserves the kind of analytics the big restaurant groups already have.",
     valuesTitle: "What drives DaTable",
     values: [
       "**Concrete**: every analysis ends with an action and a dollar value.",
@@ -97,7 +93,6 @@ export default function AboutPage() {
               <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-foreground">{t.founderName}</h3>
               <p className="mt-1 font-mono text-[11.5px] uppercase tracking-[0.12em] text-primary">{t.founderRole}</p>
               <p className="mt-4 text-[15.5px] leading-relaxed text-muted-foreground">{t.founderBio}</p>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-muted-foreground">{t.founderMore}</p>
             </div>
           </div>
         </section>

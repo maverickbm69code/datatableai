@@ -2,7 +2,7 @@ import type { Block, GuideKey, Localized, ServiceKey } from "@/content/types";
 
 /**
  * The 6 DaTable services, one page each. The wording sticks to what the home
- * page promises; anything not yet documented is marked [À COMPLÉTER].
+ * page promises.
  */
 export type ServiceCopy = {
   eyebrow: string;
@@ -169,7 +169,6 @@ export const SERVICES: Service[] = [
             "Les actions à envisager, discutées lors de la visite mensuelle.",
           ],
         },
-        { p: "Sources de la veille : [À COMPLÉTER : préciser les sources utilisées (sites, plateformes, avis en ligne, visites terrain)]." },
         { p: "Les comparaisons restent anonymes : aucun nom d'établissement, seulement des moyennes." },
       ],
     },
@@ -198,7 +197,6 @@ export const SERVICES: Service[] = [
             "Actions worth considering, discussed during the monthly visit.",
           ],
         },
-        { p: "Monitoring sources: [À COMPLÉTER : list the sources used (websites, delivery and review platforms, on-site visits)]." },
         { p: "Benchmarks stay anonymous: no restaurant names, only averages." },
       ],
     },
@@ -293,7 +291,6 @@ export const SERVICES: Service[] = [
             "Les options à étudier : renégocier, remplacer, ajuster une recette ou un prix.",
           ],
         },
-        { p: "Données utilisées : [À COMPLÉTER : préciser la source des prix fournisseurs (factures, mercuriales, export comptable) et la façon de les transmettre]." },
         { p: "Pour mesurer l'effet sur vos marges, lisez [Comment calculer son food cost](/blog/calculer-food-cost)." },
       ],
     },
@@ -322,7 +319,6 @@ export const SERVICES: Service[] = [
             "Options to consider: renegotiate, switch, adjust a recipe or a menu price.",
           ],
         },
-        { p: "Data used: [À COMPLÉTER : specify the source of supplier prices (invoices, vendor price lists, accounting export) and how it is shared]." },
         { p: "To measure the effect on margins, read [How to calculate food cost](/en/blog/how-to-calculate-food-cost)." },
       ],
     },
@@ -355,7 +351,6 @@ export const SERVICES: Service[] = [
             "Les plats à revoir en priorité : prix, recette, portion ou place sur la carte.",
           ],
         },
-        { p: "Données nécessaires : [À COMPLÉTER : préciser ce que le restaurateur fournit (fiches techniques, inventaires, factures d'achat)]." },
         { p: "Pour la méthode de calcul, lisez notre guide [Comment calculer son food cost](/blog/calculer-food-cost)." },
       ],
     },
@@ -384,7 +379,6 @@ export const SERVICES: Service[] = [
             "The items to fix first: price, recipe, portion or menu placement.",
           ],
         },
-        { p: "Data required: [À COMPLÉTER : specify what the operator provides (recipe cards, inventory counts, purchase invoices, labor data)]." },
         { p: "For the method, read our guide [How to calculate food cost (and prime cost)](/en/blog/how-to-calculate-food-cost)." },
       ],
     },

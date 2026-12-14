@@ -15,12 +15,11 @@ import { toPlainText } from "@/lib/rich-text";
 import { CONTENT_UPDATED, ROUTE_KEYS, SITE_URL, urlFor, type RouteKey } from "@/lib/routes";
 
 /**
- * [À COMPLÉTER] URL of the DaTable LinkedIn page, e.g. "https://www.linkedin.com/company/...".
- * Added to Organization.sameAs as soon as it is filled in (left out while empty so the
- * structured data stays valid).
+ * Optional URL of the DaTable LinkedIn page. Added to Organization.sameAs when set
+ * (left out while empty so the structured data stays valid).
  */
 const LINKEDIN_URL = "";
-/** [À COMPLÉTER] URL of Maverick Bouillot's LinkedIn profile (Person.sameAs). */
+/** Optional URL of Maverick Bouillot's LinkedIn profile (Person.sameAs). */
 const FOUNDER_LINKEDIN_URL = "";
 
 const OG_IMAGE = { url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 };
