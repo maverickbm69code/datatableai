@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 
 import App from "./App";
 import "./index.css";
@@ -7,8 +7,11 @@ import "./index.css";
 const container = document.getElementById("root");
 if (!container) throw new Error("Élément #root introuvable.");
 
-createRoot(container).render(
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+// Les pages prérendues au build sont reprises telles quelles ; la 404 et le mode développement repartent de zéro.
+if (container.hasAttribute("data-prerendered")) hydrateRoot(container, app);
+else createRoot(container).render(app);

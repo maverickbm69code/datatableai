@@ -4,6 +4,7 @@ import { FaqSection } from "@/components/site/faq";
 import { Features } from "@/components/site/features";
 import { FinalCta } from "@/components/site/final-cta";
 import { Pricing } from "@/components/site/pricing";
+import { Resources } from "@/components/site/resources";
 import { ReportExample } from "@/components/site/report-example";
 import { SecuritySection } from "@/components/site/security-section";
 import { Simulator } from "@/components/site/simulator";
@@ -21,6 +22,7 @@ export default function BelowFold() {
       <Pricing />
       <SecuritySection />
       <FaqSection />
+      <Resources />
       <FinalCta />
       <Booking />
     </>

@@ -14,13 +14,20 @@ function subscribe(callback: () => void) {
 
 const snapshot = () => window.location.pathname + window.location.hash;
 
+/** Prérendu au build : chemin de la page rendue. Dans le navigateur, le serveur et le client voient le même chemin. */
+let serverPath = "/";
+export const setServerPath = (path: string) => {
+  serverPath = path;
+};
+const serverSnapshot = () => (typeof window === "undefined" ? serverPath : snapshot());
+
 export function navigate(to: string) {
   window.history.pushState({}, "", to);
   listeners.forEach((listener) => listener());
 }
 
 export function useLocation() {
-  const value = useSyncExternalStore(subscribe, snapshot, () => "/");
+  const value = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const i = value.indexOf("#");
   return { pathname: i < 0 ? value : value.slice(0, i), hash: i < 0 ? "" : value.slice(i) };
 }

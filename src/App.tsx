@@ -11,6 +11,7 @@ const Securite = lazy(() => import("@/pages/securite"));
 const Mentions = lazy(() => import("@/pages/mentions-legales"));
 const Confidentialite = lazy(() => import("@/pages/confidentialite"));
 const NotFound = lazy(() => import("@/pages/not-found"));
+const SeoRouteLazy = lazy(() => import("@/pages/seo-route"));
 
 const ROUTES: Record<string, ComponentType> = {
   "/": Home,
@@ -64,10 +65,8 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-export default function App() {
-  const { pathname } = useLocation();
-  const key = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
-  const Page = ROUTES[key] ?? NotFound;
+/** Habillage commun (en-tête, pied de page, mouvement) : identique dans le navigateur et dans le prérendu HTML. */
+export function AppView({ Page }: { Page: ComponentType }) {
   return (
     <Boundary>
       <MotionConfig reducedMotion="user">
@@ -85,4 +84,19 @@ export default function App() {
       </MotionConfig>
     </Boundary>
   );
+}
+
+/** Les analyses (/services/...) et les guides (/blog/...) sont servis par un seul morceau de code. */
+export const isSeoArea = (key: string) => key === "/services" || key.startsWith("/services/") || key === "/blog" || key.startsWith("/blog/");
+
+function SeoPage() {
+  const { pathname } = useLocation();
+  return <SeoRouteLazy pathname={pathname} />;
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+  const key = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  const Page = ROUTES[key] ?? (isSeoArea(key) ? SeoPage : NotFound);
+  return <AppView Page={Page} />;
 }

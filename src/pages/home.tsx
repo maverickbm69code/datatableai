@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, type ComponentType } from "react";
 
 import { Hero } from "@/components/site/hero";
 import { References } from "@/components/site/references";
@@ -7,11 +7,11 @@ import { usePageMeta } from "@/lib/use-page-meta";
 
 const BelowFold = lazy(() => import("@/pages/below-fold"));
 
-export default function Home() {
+export default function Home({ below: Below = BelowFold }: { below?: ComponentType } = {}) {
   usePageMeta({
-    title: "DaTable | Le copilote 360 conçu pour les restaurateurs",
+    title: "DaTable | Logiciel IA de pilotage pour restaurants",
     description:
-      "Le copilote 360 conçu pour les restaurateurs : intelligence artificielle, analyse de données et expertise métier pour piloter votre rentabilité. Analyse gratuite.",
+      "Pilotez votre restaurant avec DaTable : analyse des ventes, suivi des marges, food cost et intelligence artificielle pour améliorer votre rentabilité.",
     path: "/",
   });
   return (
@@ -19,7 +19,7 @@ export default function Home() {
       <Hero />
       <References />
       <Suspense fallback={<div className="min-h-[100vh]" aria-hidden="true" />}>
-        <BelowFold />
+        <Below />
         <StickyCta />
       </Suspense>
     </>

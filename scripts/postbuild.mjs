@@ -54,6 +54,54 @@ const ROUTES = [
   },
 ];
 
+// Pages d'analyses et guides : une seule source (src/content/seo-pages.ts), lue aussi par le site.
+const seo = await import("../src/content/seo-pages.ts");
+const bare = (p) => p.replace(/^\/|\/$/g, "");
+for (const page of seo.ALL_PAGES) ROUTES.push({ path: bare(page.path), title: page.title, description: page.description, h1: page.h1, body: page.intro, seo: page });
+for (const hub of Object.values(seo.HUBS)) ROUTES.push({ path: bare(hub.path), title: hub.title, description: hub.description, h1: hub.h1, body: hub.intro, seo: { kind: "hub" } });
+
+// HTML complet de chaque page (rendu React au build) : le contenu est lisible sans JavaScript.
+const { renderPage } = await import("../dist-ssr/entry-prerender.js");
+const rootRe = /<div id="root">[\s\S]*?<\/noscript>\s*<\/div>/;
+const withContent = (html, path) => {
+  if (!rootRe.test(html)) throw new Error("conteneur #root introuvable dans le modèle HTML");
+  return html.replace(rootRe, () => `<div id="root" data-prerendered="1">${renderPage(path)}</div>`);
+};
+const ldTag = (obj) => `    <script type="application/ld+json">${JSON.stringify(obj)}</script>\n`;
+const ORG = { "@type": "Organization", "@id": `${SITE}/#organisation`, name: "DaTable", url: `${SITE}/` };
+function seoJsonLd(r) {
+  const url = `${SITE}/${r.path}/`;
+  const crumbs = [{ name: "Accueil", url: `${SITE}/` }];
+  if (r.seo.kind === "service" || (r.seo.kind === "hub" && r.path === "services")) crumbs.push({ name: "Analyses", url: `${SITE}/services/` });
+  if (r.seo.kind === "guide" || (r.seo.kind === "hub" && r.path === "blog")) crumbs.push({ name: "Guides", url: `${SITE}/blog/` });
+  if (r.seo.kind !== "hub") crumbs.push({ name: r.h1, url });
+  const out = [
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) },
+  ];
+  if (r.seo.kind === "guide") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: r.h1,
+      description: r.description,
+      inLanguage: "fr",
+      mainEntityOfPage: url,
+      datePublished: r.seo.published,
+      dateModified: r.seo.published,
+      author: ORG,
+      publisher: ORG,
+    });
+  }
+  if (r.seo.faq?.length) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: r.seo.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    });
+  }
+  return out;
+}
+
 for (const r of ROUTES) {
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
@@ -62,12 +110,17 @@ for (const r of ROUTES) {
     .replace(/(<link rel="alternate" hreflang="[^"]*" href=")[^"]*(")/g, `$1${SITE}/${r.path}/$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/${r.path}/$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(r.title)}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(r.title)}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(r.description)}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(r.description)}$2`)
     .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6"><h1>${esc(r.h1)}</h1><p>${esc(r.body)}</p><p><a href="/">Retour à l'accueil</a></p></div></noscript>`);
   // Précharge le morceau de code de la page : le titre s'affiche sans attendre la cascade index puis page.
-  const chunks = readdirSync(join(dist, "assets")).filter((f) => f.endsWith(".js") && [`${r.path}-`, "legal-layout-", "claims-", "leads-"].some((pre) => f.startsWith(pre)));
+  const prefixes = r.seo ? ["seo-route-", "seo-pages-", "not-found-"] : [`${r.path}-`, "legal-layout-", "claims-", "leads-"];
+  const chunks = readdirSync(join(dist, "assets")).filter((f) => f.endsWith(".js") && prefixes.some((pre) => f.startsWith(pre)));
   html = html.replace("</head>", `${chunks.map((f) => `    <link rel="modulepreload" href="/assets/${f}" />`).join("\n")}\n  </head>`);
   if (r.noindex) html = html.replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
+  if (r.seo) html = html.replace("</head>", `${seoJsonLd(r).map(ldTag).join("")}  </head>`);
+  html = withContent(html, `/${r.path}/`);
   const dir = join(dist, r.path);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
@@ -84,6 +137,8 @@ for (const r of ROUTES) {
     .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>/g, "")
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(description)}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(description)}$2`)
     .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6"><h1>Cette page n'existe pas.</h1><p><a href="/">Retour à l'accueil</a></p></div></noscript>`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, "")
@@ -107,6 +162,12 @@ try {
     `- [Sécurité et confidentialité](${SITE}/securite/) : ce que ${S.name} fait et ne fait pas des données.`,
     `- [Politique de confidentialité](${SITE}/confidentialite/) : données collectées, prestataires, durées, droits.`,
     `- [Mentions légales](${SITE}/mentions-legales/)`,
+    "",
+    "## Analyses",
+    ...seo.SERVICES.map((x) => `- [${x.h1}](${SITE}${x.path}) : ${x.card}`),
+    "",
+    "## Guides",
+    ...seo.GUIDES.map((x) => `- [${x.h1}](${SITE}${x.path}) : ${x.card}`),
     "",
     "## Fonctionnalités",
     ...FAMILLES.map((f) => {
@@ -150,7 +211,19 @@ try {
     mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   const tag = `    <script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n  </head>`;
-  const index = readFileSync(join(dist, "index.html"), "utf8").replace("</head>", tag);
+  const software = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "DaTable",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "fr",
+    url: `${SITE}/`,
+    description: "Analyse des ventes, des marges, des coûts matières, de la concurrence et des achats d'un restaurant, avec intelligence artificielle et accompagnement mensuel.",
+    publisher: ORG,
+  };
+  let index = readFileSync(join(dist, "index.html"), "utf8").replace("</head>", `${ldTag(software)}${tag}`);
+  index = withContent(index, "/");
   writeFileSync(join(dist, "index.html"), index);
   console.log(`JSON-LD : Organization, WebSite, FAQPage (${FAQ.length} questions)`);
 } catch (error) {
@@ -186,4 +259,15 @@ for (const block of blocks) {
   headersFile += `${target}\n${lines.join("\n")}\n\n`;
 }
 writeFileSync(join(dist, "_headers"), headersFile);
-console.log("dist/_headers généré depuis netlify.toml (aucune redirection de repli : les adresses inconnues renvoient la page 404)");
+const redirects = toml
+  .split("[[redirects]]")
+  .slice(1)
+  .map((block) => {
+    const from = block.match(/from\s*=\s*"([^"]+)"/)?.[1];
+    const to = block.match(/to\s*=\s*"([^"]+)"/)?.[1];
+    const status = block.match(/status\s*=\s*(\d+)/)?.[1] ?? "301";
+    return from && to ? `${from}  ${to}  ${status}` : null;
+  })
+  .filter(Boolean);
+if (redirects.length) writeFileSync(join(dist, "_redirects"), `${redirects.join("\n")}\n`);
+console.log(`dist/_headers et ${redirects.length} redirections 301 générés depuis netlify.toml (aucune redirection de repli : les adresses inconnues renvoient la page 404)`);

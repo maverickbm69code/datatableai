@@ -31,9 +31,9 @@ export function Hero() {
         <p className="eyebrow">L'intelligence au service de votre rentabilité</p>
         <h1
           id="titre-hero"
-          className="mx-auto mt-5 max-w-[17ch] font-display text-[clamp(2.6rem,8vw,5rem)] font-bold leading-[1] tracking-[-0.045em] text-white"
+          className="mx-auto mt-5 max-w-[22ch] font-display text-[clamp(2.2rem,6.4vw,4.2rem)] font-bold leading-[1] tracking-[-0.045em] text-white"
         >
-          Le <span className="text-indigo-soft">copilote 360</span> conçu pour les restaurateurs.
+          Le <span className="text-indigo-soft">logiciel intelligent</span> pour piloter votre restaurant et améliorer sa rentabilité.
         </h1>
         <p className="lead mx-auto mt-6 max-w-[40rem] text-white/80">
           DaTable associe intelligence artificielle, analyse de données et expertise métier pour identifier vos opportunités de rentabilité et

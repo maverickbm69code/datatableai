@@ -45,6 +45,16 @@ export function Footer() {
                 Abonnements
               </a>
             </li>
+            <li>
+              <Link to="/services/" className={linkClass}>
+                Les analyses
+              </Link>
+            </li>
+            <li>
+              <Link to="/blog/" className={linkClass}>
+                Guides pour restaurateurs
+              </Link>
+            </li>
           </ul>
         </nav>
 
