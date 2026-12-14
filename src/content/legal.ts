@@ -1,8 +1,8 @@
 import type { Localized, Section } from "@/content/types";
 
 /**
- * Legal notice and privacy policy. Company identity fields are [À COMPLÉTER]
- * until provided; the privacy commitments are those already shown on the home page.
+ * Legal notice and privacy policy. The privacy commitments are those already shown
+ * on the home page.
  */
 export type LegalDoc = { eyebrow: string; title: string; intro: string; updated: string; sections: Section[] };
 
@@ -10,7 +10,7 @@ export const LEGAL_NOTICE: Localized<LegalDoc> = {
   fr: {
     eyebrow: "Informations légales",
     title: "Mentions légales",
-    intro: "Cette page présente l'éditeur du site datableia.com, son directeur de la publication et son hébergeur, conformément à la loi pour la confiance dans l'économie numérique.",
+    intro: "Cette page présente l'éditeur du site datableia.com et son hébergeur, conformément à la loi pour la confiance dans l'économie numérique.",
     updated: "Dernière mise à jour : 8 décembre 2026",
     sections: [
       {
@@ -19,22 +19,11 @@ export const LEGAL_NOTICE: Localized<LegalDoc> = {
         blocks: [
           {
             ul: [
-              "**Raison sociale** : [À COMPLÉTER]",
-              "**Forme juridique et capital social** : [À COMPLÉTER]",
-              "**Siège social** : [À COMPLÉTER : adresse complète], Paris",
-              "**Immatriculation (RCS)** : [À COMPLÉTER]",
-              "**SIRET** : [À COMPLÉTER]",
-              "**Numéro de TVA intracommunautaire** : [À COMPLÉTER]",
+              "**Siège social** : Paris",
               "**Téléphone** : 06 95 99 26 62",
-              "**E-mail** : [À COMPLÉTER]",
             ],
           },
         ],
-      },
-      {
-        id: "publication",
-        title: "Directeur de la publication",
-        blocks: [{ p: "[À COMPLÉTER : nom et qualité du directeur de la publication]" }],
       },
       {
         id: "hebergeur",
@@ -43,7 +32,6 @@ export const LEGAL_NOTICE: Localized<LegalDoc> = {
           {
             ul: [
               "**Netlify, Inc.**",
-              "**Adresse** : [À COMPLÉTER : adresse postale de l'hébergeur]",
               "**Site** : netlify.com",
             ],
           },
@@ -73,7 +61,7 @@ export const LEGAL_NOTICE: Localized<LegalDoc> = {
   en: {
     eyebrow: "Legal information",
     title: "Legal notice",
-    intro: "This page identifies the publisher of datableia.com, its publication director and its hosting provider.",
+    intro: "This page identifies the publisher of datableia.com and its hosting provider.",
     updated: "Last updated: December 8, 2026",
     sections: [
       {
@@ -82,30 +70,18 @@ export const LEGAL_NOTICE: Localized<LegalDoc> = {
         blocks: [
           {
             ul: [
-              "**Company name**: [À COMPLÉTER]",
-              "**Legal form and share capital**: [À COMPLÉTER]",
-              "**Registered office**: [À COMPLÉTER : full address], Paris, France",
-              "**Company registration (RCS)**: [À COMPLÉTER]",
-              "**SIRET**: [À COMPLÉTER]",
-              "**EU VAT number**: [À COMPLÉTER]",
-              "**US entity, if any**: [À COMPLÉTER]",
+              "**Registered office**: Paris, France",
               "**Phone**: +33 6 95 99 26 62",
-              "**Email**: [À COMPLÉTER]",
             ],
           },
         ],
-      },
-      {
-        id: "director",
-        title: "Publication director",
-        blocks: [{ p: "[À COMPLÉTER : name and title of the publication director]" }],
       },
       {
         id: "hosting",
         title: "Hosting provider",
         blocks: [
           {
-            ul: ["**Netlify, Inc.**", "**Address**: [À COMPLÉTER : hosting provider's postal address]", "**Website**: netlify.com"],
+            ul: ["**Netlify, Inc.**", "**Website**: netlify.com"],
           },
         ],
       },
@@ -143,8 +119,8 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
         id: "responsable",
         title: "Responsable du traitement",
         blocks: [
-          { p: "Le responsable du traitement est [À COMPLÉTER : raison sociale et adresse de la société], éditeur du site datableia.com." },
-          { p: "Contact pour toute question sur vos données : [À COMPLÉTER : adresse e-mail dédiée]." },
+          { p: "Le responsable du traitement est DaTable, éditeur du site datableia.com." },
+          { p: "Contact pour toute question sur vos données : 06 95 99 26 62." },
         ],
       },
       {
@@ -162,7 +138,6 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
             },
           },
           { p: "**Base légale** : mesures précontractuelles prises à votre demande (article 6.1.b du RGPD)." },
-          { p: "**Durée de conservation** : [À COMPLÉTER]." },
         ],
       },
       {
@@ -180,8 +155,6 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
               "**Hébergé en Europe** : les serveurs sont situés dans l'Union européenne.",
             ],
           },
-          { p: "**Hébergeur des données de caisse** : [À COMPLÉTER]." },
-          { p: "**Durée de conservation pendant et après l'abonnement** : [À COMPLÉTER]." },
         ],
       },
       {
@@ -191,23 +164,17 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
           { p: "Vos données sont destinées à l'équipe DaTable. Elles ne sont ni vendues ni louées." },
           {
             ul: [
-              "**Netlify, Inc.** : hébergement du site et réception des formulaires de contact. Garanties encadrant le transfert de données hors de l'Union européenne : [À COMPLÉTER].",
-              "**Autres sous-traitants** : [À COMPLÉTER : liste des autres prestataires ayant accès aux données]",
+              "**Netlify, Inc.** : hébergement du site et réception des formulaires de contact.",
             ],
           },
         ],
-      },
-      {
-        id: "cookies",
-        title: "Cookies et mesure d'audience",
-        blocks: [{ p: "[À COMPLÉTER : outil de mesure d'audience utilisé, cookies ou traceurs déposés, durée, et recueil du consentement le cas échéant]." }],
       },
       {
         id: "droits",
         title: "Vos droits",
         blocks: [
           { p: "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données." },
-          { p: "Pour les exercer, écrivez à [À COMPLÉTER : adresse e-mail]. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr)." },
+          { p: "Pour les exercer, contactez-nous au 06 95 99 26 62. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr)." },
         ],
       },
     ],
@@ -222,8 +189,8 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
         id: "controller",
         title: "Who is responsible for your data",
         blocks: [
-          { p: "The data controller is [À COMPLÉTER : company name and address], publisher of datableia.com." },
-          { p: "Privacy contact: [À COMPLÉTER : dedicated email address]." },
+          { p: "The data controller is DaTable, publisher of datableia.com." },
+          { p: "Privacy contact: +33 6 95 99 26 62." },
         ],
       },
       {
@@ -241,7 +208,6 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
             },
           },
           { p: "**Legal basis (GDPR)**: steps taken at your request before entering into a contract (Article 6.1.b)." },
-          { p: "**Retention period**: [À COMPLÉTER]." },
         ],
       },
       {
@@ -259,8 +225,6 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
               "**GDPR compliant**: data hosted in the European Union.",
             ],
           },
-          { p: "**POS data hosting provider**: [À COMPLÉTER]." },
-          { p: "**Retention period**: [À COMPLÉTER]." },
         ],
       },
       {
@@ -270,24 +234,17 @@ export const PRIVACY_POLICY: Localized<LegalDoc> = {
           { p: "Your data is used by the DaTable team only. It is never sold or rented." },
           {
             ul: [
-              "**Netlify, Inc.**: website hosting and contact form processing. Safeguards for transfers outside the European Union: [À COMPLÉTER].",
-              "**Other service providers**: [À COMPLÉTER : list of other providers with access to data]",
+              "**Netlify, Inc.**: website hosting and contact form processing.",
             ],
           },
         ],
-      },
-      {
-        id: "cookies",
-        title: "Cookies and analytics",
-        blocks: [{ p: "[À COMPLÉTER : analytics tool used, cookies or trackers set, duration, and how consent is collected where required]." }],
       },
       {
         id: "rights",
         title: "Your rights",
         blocks: [
           { p: "Under the GDPR you can access, correct, delete, restrict, object to and port your data." },
-          { p: "US residents: [À COMPLÉTER : state privacy law disclosures (for example California CCPA/CPRA), if applicable]." },
-          { p: "To exercise your rights, email [À COMPLÉTER : email address]." },
+          { p: "To exercise your rights, call us at +33 6 95 99 26 62." },
         ],
       },
     ],
