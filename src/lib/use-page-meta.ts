@@ -33,15 +33,20 @@ export function usePageMeta({ title, description, path, noindex }: Meta) {
     meta("og:description", description, true);
     meta("og:url", `${SITE.url}${path}`, true);
     meta("robots", noindex ? "noindex, nofollow" : "index, follow");
-    setTag(
-      'link[rel="canonical"]',
-      () => {
-        const l = document.createElement("link");
-        l.setAttribute("rel", "canonical");
-        return l;
-      },
-      "href",
-      `${SITE.url}${path}`,
-    );
+    if (noindex) {
+      // Une page non indexée n'a pas d'adresse canonique.
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+    } else {
+      setTag(
+        'link[rel="canonical"]',
+        () => {
+          const l = document.createElement("link");
+          l.setAttribute("rel", "canonical");
+          return l;
+        },
+        "href",
+        `${SITE.url}${path}`,
+      );
+    }
   }, [title, description, path, noindex]);
 }

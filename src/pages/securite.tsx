@@ -18,7 +18,7 @@ export default function Securite() {
   usePageMeta({
     title: "Sécurité et confidentialité | DaTable",
     description: "Confidentialité signée avant tout échange, aucun accès à votre caisse, données jamais revendues, équipe anonymisée. Ce que DaTable fait et ne fait pas de vos données.",
-    path: "/securite",
+    path: "/securite/",
   });
   return (
     <LegalLayout

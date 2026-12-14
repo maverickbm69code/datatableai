@@ -58,8 +58,9 @@ for (const r of ROUTES) {
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(r.description)}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}/${r.path}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/${r.path}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${SITE}/${r.path}/$2`)
+    .replace(/(<link rel="alternate" hreflang="[^"]*" href=")[^"]*(")/g, `$1${SITE}/${r.path}/$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/${r.path}/$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(r.title)}$2`)
     .replace(/(<meta\s+property="og:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(r.description)}$2`)
     .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6"><h1>${esc(r.h1)}</h1><p>${esc(r.body)}</p><p><a href="/">Retour à l'accueil</a></p></div></noscript>`);
@@ -72,13 +73,70 @@ for (const r of ROUTES) {
   writeFileSync(join(dir, "index.html"), html);
 }
 
+// Vraie page 404 : Netlify la sert avec le code 404 pour toute adresse inconnue (aucune règle de repli global).
+{
+  const title = "Page introuvable | DaTable";
+  const description = "Cette page n'existe pas.";
+  const html = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta\s+name="description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(description)}$2`)
+    .replace(/\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "")
+    .replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*"\s*\/?>/g, "")
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[\s\S]*?("\s*\/>)/, `$1${esc(description)}$2`)
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div style="max-width:40rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6"><h1>Cette page n'existe pas.</h1><p><a href="/">Retour à l'accueil</a></p></div></noscript>`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, "")
+    .replace("</head>", '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
+  writeFileSync(join(dist, "404.html"), html);
+}
+
+// llms.txt : résumé factuel pour les moteurs IA, généré depuis les sources du site (jamais écrit à la main).
+try {
+  const { SITE: S } = await import("../src/content/site.ts");
+  const { PLANS, PREMIER_MOIS_OFFERT } = await import("../src/content/pricing.ts");
+  const { FAMILLES, modulesVisibles } = await import("../src/content/modules.ts");
+  const mods = modulesVisibles();
+  const lines = [
+    `# ${S.name}`,
+    "",
+    `> ${S.name} associe intelligence artificielle, analyse de données et expertise métier pour identifier les opportunités de rentabilité d'un restaurant et accompagner chaque mois ses décisions. L'analyse découverte est gratuite : résultat sous 48 h, sans accès à la caisse. Site officiel : datableia.com.`,
+    "",
+    "## Pages",
+    `- [Accueil](${SITE}/) : offre, fonctionnalités, exemple de rapport, simulateur, méthode, abonnements, FAQ.`,
+    `- [Sécurité et confidentialité](${SITE}/securite/) : ce que ${S.name} fait et ne fait pas des données.`,
+    `- [Politique de confidentialité](${SITE}/confidentialite/) : données collectées, prestataires, durées, droits.`,
+    `- [Mentions légales](${SITE}/mentions-legales/)`,
+    "",
+    "## Fonctionnalités",
+    ...FAMILLES.map((f) => {
+      const list = mods.filter((m) => m.famille === f.id);
+      return list.length ? `- ${f.titre} : ${list.map((m) => m.nom).join(", ")}.` : null;
+    }).filter(Boolean),
+    "",
+    "## Abonnements (prix HT par mois et par établissement)",
+    ...PLANS.map((p) => `- ${p.nom} : ${p.prix} €. ${p.pour}`),
+    ...(PREMIER_MOIS_OFFERT ? ["- Le premier mois d'abonnement est offert."] : []),
+    "",
+    "## Contact",
+    ...(S.email ? [`- E-mail : ${S.email}`] : []),
+    ...(S.phone ? [`- Téléphone : ${S.phone.display}`] : []),
+    ...(S.agenda?.page ? [`- Prise de rendez-vous : ${S.agenda.page}`] : []),
+    "",
+  ];
+  writeFileSync(join(dist, "llms.txt"), lines.join("\n"));
+  console.log("llms.txt généré");
+} catch (error) {
+  console.warn("llms.txt non généré :", error.message);
+}
+
 // Le HTML de l'accueil porte déjà les bonnes balises (%VITE_SITE_URL% remplacé par Vite).
 const urls = ["", ...ROUTES.filter((r) => !r.noindex).map((r) => r.path)];
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod></url>`)
+    .map((u) => `  <url><loc>${SITE}/${u ? u + "/" : ""}</loc><lastmod>${today}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`,
 );
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -128,5 +186,4 @@ for (const block of blocks) {
   headersFile += `${target}\n${lines.join("\n")}\n\n`;
 }
 writeFileSync(join(dist, "_headers"), headersFile);
-writeFileSync(join(dist, "_redirects"), "/*  /index.html  200\n");
-console.log("dist/_headers et dist/_redirects générés depuis netlify.toml");
+console.log("dist/_headers généré depuis netlify.toml (aucune redirection de repli : les adresses inconnues renvoient la page 404)");

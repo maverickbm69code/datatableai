@@ -8,7 +8,7 @@ export default function MentionsLegales() {
   usePageMeta({
     title: "Mentions légales | DaTable",
     description: "Mentions légales du site DaTable : éditeur, directeur de la publication, hébergeur, propriété intellectuelle et responsabilité.",
-    path: "/mentions-legales",
+    path: "/mentions-legales/",
   });
 
   const adresse = [c.address, c.postalCity].filter(Boolean).join(", ");

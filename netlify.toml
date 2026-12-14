@@ -6,11 +6,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Repli pour les routes de l'application (les pages pré-générées dans dist/ passent avant).
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Aucune règle de repli global : chaque page a son HTML, les adresses inconnues renvoient 404.html avec le code 404.
 
 # En-têtes de sécurité pour toutes les pages.
 [[headers]]

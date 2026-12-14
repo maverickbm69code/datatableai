@@ -6,7 +6,7 @@
  */
 export const SITE = {
   name: "DaTable",
-  url: (import.meta.env.VITE_SITE_URL as string | undefined) ?? "https://datableia.com",
+  url: ((import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SITE_URL) ?? "https://datableia.com",
   tagline: "Dining and Data, Better Together.",
   /** Téléphone déjà publié sur l'ancien site. À confirmer (VALIDATION-FINALE.md). */
   phone: { display: "06 95 99 26 62", href: "tel:+33695992662" },

@@ -47,7 +47,7 @@ export default function Confidentialite() {
     title: "Politique de confidentialité | DaTable",
     description:
       "Quelles données DaTable collecte via ce site et auprès de ses clients, pourquoi, avec quels prestataires, combien de temps, et comment exercer vos droits.",
-    path: "/confidentialite",
+    path: "/confidentialite/",
   });
   const c = SITE.company;
   const contact = SITE.email;
