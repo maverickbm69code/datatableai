@@ -1,7 +1,6 @@
 import { Suspense, lazy, type ComponentType } from "react";
 
 import { Hero } from "@/components/site/hero";
-import { References } from "@/components/site/references";
 import { StickyCta } from "@/components/site/sticky-cta";
 import { usePageMeta } from "@/lib/use-page-meta";
 
@@ -17,7 +16,6 @@ export default function Home({ below: Below = BelowFold }: { below?: ComponentTy
   return (
     <>
       <Hero />
-      <References />
       <Suspense fallback={<div className="min-h-[100vh]" aria-hidden="true" />}>
         <Below />
         <StickyCta />
