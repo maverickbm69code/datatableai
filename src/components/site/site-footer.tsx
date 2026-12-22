@@ -29,6 +29,7 @@ const COPY = {
     footerNav: "Plan du site",
     contact: "Contact",
     phone: "06 95 99 26 62",
+    madeBy: "Site créé par",
     other: { label: "English version", lang: "en" as const },
   },
   en: {
@@ -37,6 +38,7 @@ const COPY = {
     footerNav: "Site map",
     contact: "Contact",
     phone: "+33 6 95 99 26 62",
+    madeBy: "Site created by",
     other: { label: "Version française", lang: "fr" as const },
   },
 };
@@ -81,12 +83,23 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="shell flex flex-col gap-3 py-6 text-[13.5px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="shell flex flex-col gap-3 pt-6 text-[13.5px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 DaTable · Paris</p>
           <a href={pathFor(page, t.other.lang)} hrefLang={t.other.lang} lang={t.other.lang} className="hover:text-foreground">
             {t.other.label}
           </a>
         </div>
+        <p className="shell pb-6 pt-3 text-[13.5px] text-muted-foreground">
+          {t.madeBy}{" "}
+          <a
+            href="https://lr-agency.fr"
+            target="_blank"
+            rel="noopener"
+            className="text-foreground underline decoration-border-strong underline-offset-4 hover:text-primary"
+          >
+            lr-agency.fr
+          </a>
+        </p>
       </div>
     </footer>
   );
