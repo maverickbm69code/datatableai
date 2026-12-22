@@ -109,6 +109,12 @@ export function Footer() {
       </div>
       <div className="border-t border-navy/10 py-5">
         <p className="shell text-[14px] text-muted">© {new Date().getFullYear()} DaTable. Tous droits réservés.</p>
+        <p className="shell mt-2 text-[14px] text-muted">
+          Site créé par{" "}
+          <a href="https://lr-agency.fr" target="_blank" rel="noopener" className="text-navy underline underline-offset-4 hover:text-indigo">
+            lr-agency.fr
+          </a>
+        </p>
       </div>
     </footer>
   );
