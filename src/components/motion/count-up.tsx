@@ -1,77 +1,57 @@
 import { animate, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { NUMBER_LOCALE, useLang } from "@/lib/i18n";
 import { EASE_OUT } from "@/lib/motion";
 
 type CountUpProps = {
   value: number;
-  /** Starts the animation once the element is on screen. */
+  /** Lance l'animation quand l'élément est visible. */
   active?: boolean;
   duration?: number;
   delay?: number;
-  decimals?: number;
-  prefix?: string;
-  suffix?: string;
-  /** Shows the value as money: "1 200 €" in French, "$1,200" in English. */
-  currency?: boolean;
+  format?: (value: number) => string;
   className?: string;
 };
 
-const format = (value: number, decimals: number, locale: string) =>
-  new Intl.NumberFormat(locale, {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(value);
+const defaultFormat = (v: number) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(v)).replace(/\u202F/g, "\u00A0");
 
-/** Counts from 0 up to the value. The final value is always in the DOM for screen readers. */
-export function CountUp({
-  value,
-  active = true,
-  duration = 0.9,
-  delay = 0,
-  decimals = 0,
-  prefix = "",
-  suffix = "",
-  currency = false,
-  className,
-}: CountUpProps) {
+/**
+ * Compteur : part de 0 à la première apparition, puis glisse d'une valeur à l'autre.
+ * La valeur finale est toujours dans le DOM pour les lecteurs d'écran.
+ */
+export function CountUp({ value, active = true, duration = 0.9, delay = 0, format = defaultFormat, className }: CountUpProps) {
   const reduced = useReducedMotion();
-  const lang = useLang();
-  const locale = NUMBER_LOCALE[lang];
-  const before = currency && lang === "en" ? `${prefix}$` : prefix;
-  const after = currency && lang !== "en" ? `${suffix} €` : suffix;
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(reduced ? value : 0);
+  const current = useRef(reduced ? value : 0);
+  const started = useRef(false);
 
   useEffect(() => {
     if (reduced) {
+      current.current = value;
       setDisplay(value);
       return;
     }
     if (!active) return;
-
-    const controls = animate(0, value, {
-      duration,
-      delay,
+    const first = !started.current;
+    started.current = true;
+    const controls = animate(current.current, value, {
+      duration: first ? duration : 0.35,
+      delay: first ? delay : 0,
       ease: EASE_OUT,
-      onUpdate: (latest) => setDisplay(latest),
+      onUpdate: (latest) => {
+        current.current = latest;
+        setDisplay(latest);
+      },
     });
-
     return () => controls.stop();
   }, [active, delay, duration, reduced, value]);
 
   return (
     <span className={className}>
       <span aria-hidden="true" className="tnum">
-        {before}
-        {format(display, decimals, locale)}
-        {after}
+        {format(display)}
       </span>
-      <span className="sr-only">
-        {before}
-        {format(value, decimals, locale)}
-        {after}
-      </span>
+      <span className="sr-only">{format(value)}</span>
     </span>
   );
 }

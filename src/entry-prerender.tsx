@@ -1,26 +1,26 @@
-// Build-time only: renders every public page to static HTML so crawlers that
-// do not run JavaScript (AI search bots, link previews) can read the full content.
-// Used by scripts/prerender.mjs; never imported by the browser bundle.
+// Uniquement au build : produit le HTML de chaque page publique pour les robots qui n'exécutent pas JavaScript.
+// Jamais importé par le code du navigateur.
+import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
-import { MemoryRouter } from "react-router-dom";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { setRenderLang } from "@/lib/i18n";
-import { headTags, llmsTxt, sitemapXml } from "@/lib/seo";
-import { PUBLIC_PAGES } from "@/pages/page-registry";
+import { AppView } from "@/App";
+import { setServerPath } from "@/lib/router";
+import BelowFold from "@/pages/below-fold";
+import Confidentialite from "@/pages/confidentialite";
+import Home from "@/pages/home";
+import Mentions from "@/pages/mentions-legales";
+import SeoRoute from "@/pages/seo-route";
+import Securite from "@/pages/securite";
 
-export type RenderedPage = { path: string; lang: string; head: string; html: string };
-
-export function renderAll(): RenderedPage[] {
-  return PUBLIC_PAGES.map((page) => {
-    setRenderLang(page.lang);
-    const html = renderToString(
-      <MemoryRouter initialEntries={[page.path]}>
-        <TooltipProvider>{page.element}</TooltipProvider>
-      </MemoryRouter>,
-    );
-    return { path: page.path, lang: page.lang, head: headTags(page.key, page.lang), html };
-  });
+export function renderPage(path: string): string {
+  setServerPath(path);
+  const key = path.length > 1 ? path.replace(/\/$/, "") : path;
+  const fixed: Record<string, ComponentType> = {
+    "/": () => <Home below={BelowFold} />,
+    "/securite": Securite,
+    "/mentions-legales": Mentions,
+    "/confidentialite": Confidentialite,
+  };
+  const Page = fixed[key] ?? (() => <SeoRoute pathname={path} />);
+  return renderToString(<AppView Page={Page} />);
 }
-
-export { llmsTxt, sitemapXml };

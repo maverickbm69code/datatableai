@@ -1,3 +1,8 @@
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,208 +10,115 @@
 @layer base {
   :root {
     color-scheme: light;
-
-    /* Surfaces */
-    --background: 225 16% 96%;
-    --foreground: 231 55% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 231 55% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 231 55% 12%;
-
-    /* Accent bleu du logo */
-    --primary: 238 83% 61%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 238 83% 55%;
-    --primary-active: 238 85% 48%;
-    --primary-soft: 238 100% 97%;
-    --primary-soft-strong: 238 70% 92%;
-    --primary-on-band: 238 100% 84%;
-
-    --secondary: 225 20% 98%;
-    --secondary-foreground: 231 55% 12%;
-    --muted: 225 20% 96%;
-    --muted-foreground: 225 12% 41%;
-    --accent: 238 100% 97%;
-    --accent-foreground: 238 83% 45%;
-    --destructive: 0 68% 44%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 225 21% 89%;
-    --border-strong: 225 16% 78%;
-    --input: 225 21% 89%;
-    --ring: 238 83% 61%;
-
-    /* Bandeau sombre */
-    --band: 231 55% 12%;
-    --band-2: 240 46% 8%;
-    --band-foreground: 225 30% 94%;
-    --band-muted: 228 18% 72%;
-    --band-card: 231 50% 16%;
-    --band-border: 231 30% 26%;
-    --band-hover: 231 42% 22%;
-
-    /* CTA final */
-    --cta-soft: 238 100% 96%;
-    --cta-soft-border: 238 70% 92%;
-
-    /* Ticket de caisse (objet papier : identique dans les deux thèmes) */
-    --receipt: 40 72% 94%;
-    --receipt-ink: 26 9% 16%;
-    --receipt-ink-muted: 26 12% 38%;
-    --receipt-rule: 30 20% 78%;
-    --receipt-accent: 238 83% 55%;
-
-    --radius: 0.75rem;
-
-    --shadow-card: 0 1px 2px hsl(231 55% 12% / 0.05), 0 1px 1px hsl(231 55% 12% / 0.04);
-    --shadow-card-hover: 0 14px 34px -10px hsl(231 55% 12% / 0.14), 0 2px 6px hsl(231 55% 12% / 0.06);
-    --shadow-band: 0 32px 70px -28px hsl(231 55% 12% / 0.3), 0 8px 20px -14px hsl(231 55% 12% / 0.16);
-    --shadow-receipt: 0 40px 80px -30px hsl(231 55% 12% / 0.34), 0 10px 24px -14px hsl(231 55% 12% / 0.18);
-    --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.28);
-    --inset-hairline: inset 0 1px 0 hsl(0 0% 100% / 0.06);
+    /* Charte DaTable : canaux RGB (R G B) */
+    --cream: 246 243 236; /* #F6F3EC */
+    --paper: 255 253 249; /* cartes sur fond crème */
+    --ticket: 251 243 229; /* #FBF3E5 ticket de caisse */
+    --navy: 14 19 47; /* #0E132F */
+    --navy-2: 9 13 34;
+    --navy-line: 43 50 92;
+    --indigo: 75 79 240; /* #4B4FF0 */
+    --indigo-deep: 55 59 205; /* survol : contraste AA du texte blanc */
+    --indigo-pale: 236 236 253; /* #ECECFD */
+    --indigo-soft: 171 174 255; /* indigo lisible sur marine */
+    --orange: 232 118 58; /* #E8763A : accent rare, jamais du texte sur crème */
+    --muted: 76 80 102; /* texte secondaire, 7:1 sur crème */
+    --ok: 21 128 84;
   }
 
-  .dark {
-    color-scheme: dark;
-
-    --background: 231 55% 9%;
-    --foreground: 228 30% 96%;
-    --card: 231 38% 13%;
-    --card-foreground: 228 30% 96%;
-    --popover: 231 38% 13%;
-    --popover-foreground: 228 30% 96%;
-
-    --primary: 238 80% 72%;
-    --primary-foreground: 231 55% 9%;
-    --primary-hover: 238 88% 78%;
-    --primary-active: 238 78% 66%;
-    --primary-soft: 238 40% 18%;
-    --primary-soft-strong: 238 35% 26%;
-    --primary-on-band: 238 100% 84%;
-
-    --secondary: 231 34% 16%;
-    --secondary-foreground: 228 30% 96%;
-    --muted: 231 34% 16%;
-    --muted-foreground: 228 18% 63%;
-    --accent: 238 40% 18%;
-    --accent-foreground: 238 85% 88%;
-    --destructive: 0 62% 52%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 230 25% 22%;
-    --border-strong: 230 20% 34%;
-    --input: 230 25% 22%;
-    --ring: 238 80% 72%;
-
-    --band: 232 60% 5%;
-    --band-2: 231 60% 3%;
-    --band-foreground: 228 30% 93%;
-    --band-muted: 228 18% 65%;
-    --band-card: 231 40% 12%;
-    --band-border: 231 30% 20%;
-    --band-hover: 231 34% 17%;
-
-    --cta-soft: 238 42% 15%;
-    --cta-soft-border: 238 35% 26%;
-
-    --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.4);
-    --shadow-card-hover: 0 16px 38px -12px hsl(0 0% 0% / 0.6);
-    --shadow-band: 0 34px 74px -26px hsl(0 0% 0% / 0.75);
-    --shadow-receipt: 0 44px 90px -30px hsl(0 0% 0% / 0.85), 0 0 0 1px hsl(0 0% 100% / 0.05);
-    --shadow-focus: 0 0 0 3px hsl(var(--ring) / 0.35);
-  }
-}
-
-@layer base {
   * {
-    @apply border-border;
+    @apply border-navy/10;
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-cream font-sans text-[17px] leading-relaxed text-navy antialiased;
+    margin: 0;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display;
+    @apply font-display text-navy;
+    text-wrap: balance;
   }
 
-  section[id] {
-    scroll-margin-top: 5.5rem;
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id],
+  [id].anchor {
+    scroll-margin-top: 5rem;
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.2);
+    background-color: rgb(var(--indigo) / 0.2);
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
+    outline: 3px solid rgb(var(--indigo));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-navy :where(a, button, input, summary, [tabindex]):focus-visible {
+    outline-color: rgb(var(--indigo-soft));
   }
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-7 lg:px-10;
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
   }
 
   .eyebrow {
-    @apply font-mono text-[11.5px] font-medium uppercase tracking-[0.16em] text-primary;
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-indigo;
   }
 
-  .card-surface {
-    @apply rounded-lg border border-border bg-card shadow-card;
+  .on-navy .eyebrow {
+    color: rgb(var(--indigo-soft));
   }
 
-  .band-surface {
-    background-color: hsl(var(--band));
-    background-image: linear-gradient(180deg, hsl(var(--band)) 0%, hsl(var(--band-2)) 100%);
+  .h2 {
+    @apply font-display text-[clamp(1.9rem,4.6vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em];
   }
 
-  .band-card {
-    border-radius: var(--radius);
-    border: 1px solid hsl(var(--band-border));
-    background-color: hsl(var(--band-card));
-    box-shadow: var(--shadow-band), var(--inset-hairline);
+  .lead {
+    @apply text-[clamp(1.05rem,1.8vw,1.2rem)] leading-relaxed text-muted;
   }
 
-  .hairline {
-    box-shadow: var(--inset-hairline);
-  }
-
-  .hero-glow {
-    background-image: radial-gradient(58% 52% at 82% 2%, hsl(var(--primary) / 0.11) 0%, transparent 68%),
-      radial-gradient(46% 42% at 2% 98%, hsl(var(--primary) / 0.06) 0%, transparent 72%);
+  .card {
+    @apply rounded-lg border border-navy/10 bg-paper shadow-card;
   }
 
   .tnum {
-    font-feature-settings: "tnum" 1, "zero" 1;
+    font-variant-numeric: tabular-nums;
   }
 
-  .receipt {
+  /* Ticket de caisse : bord déchiré en bas */
+  .ticket {
     position: relative;
-    background-color: hsl(var(--receipt));
-    background-image: linear-gradient(180deg, hsl(var(--receipt)) 0%, hsl(38 62% 90%) 100%);
-    color: hsl(var(--receipt-ink));
-    border-radius: 3px 3px 0 0;
-    box-shadow: var(--shadow-receipt);
+    background-color: rgb(var(--ticket));
+    color: rgb(var(--navy));
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 40px 80px -30px rgb(14 19 47 / 0.34), 0 10px 24px -14px rgb(14 19 47 / 0.18);
   }
 
-  .receipt-tear {
+  .ticket::after {
+    content: "";
     position: absolute;
     left: 0;
     right: 0;
     bottom: -9px;
     height: 10px;
-    background-color: hsl(var(--receipt));
+    background-color: rgb(var(--ticket));
     -webkit-mask-image: radial-gradient(circle 5px at 6px 10px, transparent 4.6px, #000 5px);
     mask-image: radial-gradient(circle 5px at 6px 10px, transparent 4.6px, #000 5px);
     -webkit-mask-size: 12px 10px;
@@ -214,159 +126,130 @@
     -webkit-mask-repeat: repeat-x;
     mask-repeat: repeat-x;
   }
-}
 
-/* Long-form content (guides, service details, legal pages). */
-@layer components {
-  .prose-dt {
-    @apply max-w-[46rem] text-[16.5px] leading-[1.7] text-foreground;
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
   }
-
-  .prose-dt > * + * {
-    margin-top: 1.1em;
+  .range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      rgb(var(--indigo)) var(--fill, 50%),
+      rgb(var(--navy) / 0.14) var(--fill, 50%)
+    );
   }
-
-  .prose-dt h2 {
-    @apply mt-14 text-balance font-display text-[clamp(1.5rem,2.8vw,2rem)] font-bold leading-[1.12] tracking-[-0.03em] text-foreground;
-    scroll-margin-top: 5.5rem;
+  .range::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(var(--navy) / 0.14);
   }
-
-  .prose-dt h2:first-child {
-    margin-top: 0;
+  .range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(var(--indigo));
   }
-
-  .prose-dt h3 {
-    @apply mt-9 font-display text-[19px] font-semibold tracking-[-0.02em] text-foreground;
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 28px;
+    width: 28px;
+    margin-top: -10px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid rgb(var(--indigo));
+    box-shadow: 0 2px 8px rgb(14 19 47 / 0.25);
   }
-
-  .prose-dt p,
-  .prose-dt li {
-    @apply text-pretty;
-  }
-
-  .prose-dt a {
-    @apply font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary;
-  }
-
-  .prose-dt strong {
-    @apply font-semibold text-foreground;
-  }
-
-  .prose-dt ul,
-  .prose-dt ol {
-    @apply flex flex-col gap-2 pl-6;
-  }
-
-  .prose-dt ul {
-    list-style: disc;
-  }
-
-  .prose-dt ol {
-    list-style: decimal;
-  }
-
-  .prose-dt li::marker {
-    color: hsl(var(--primary));
-  }
-
-  .prose-dt .formula {
-    @apply rounded-md border border-primary-soft-strong bg-primary-soft px-5 py-4 font-mono text-[14.5px] leading-relaxed text-accent-foreground;
-  }
-
-  .prose-dt .example {
-    @apply rounded-lg border border-border bg-card px-6 py-5 shadow-card;
-  }
-
-  .prose-dt .example-title {
-    @apply font-mono text-[11.5px] font-medium uppercase tracking-[0.14em] text-primary;
-  }
-
-  .prose-dt .example ul {
-    @apply mt-3 gap-1.5 text-[15.5px];
-  }
-
-  .prose-dt .table-wrap {
-    @apply overflow-x-auto rounded-lg border border-border bg-card shadow-card;
-  }
-
-  .prose-dt table {
-    @apply w-full border-collapse text-left text-[15px];
-  }
-
-  .prose-dt caption {
-    @apply px-5 pt-4 text-left font-mono text-[11.5px] uppercase tracking-[0.12em] text-muted-foreground;
-  }
-
-  .prose-dt th,
-  .prose-dt td {
-    @apply border-b border-border px-5 py-3 align-top;
-  }
-
-  .prose-dt thead th {
-    @apply font-display font-semibold text-foreground;
-  }
-
-  .prose-dt tbody th {
-    @apply font-medium text-foreground;
-  }
-
-  .prose-dt tbody tr:last-child > * {
-    border-bottom: 0;
+  .range::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid rgb(var(--indigo));
+    box-shadow: 0 2px 8px rgb(14 19 47 / 0.25);
   }
 }
 
 @layer components {
-  .btn-shimmer {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .btn-shimmer::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 30%, hsl(0 0% 100% / 0.38) 50%, transparent 70%);
-    transform: translateX(-120%);
-    pointer-events: none;
-  }
-
-  .btn-shimmer:hover::after {
-    transform: translateX(120%);
-    transition: transform 0.85s ease;
-  }
-}
-
-@layer utilities {
-  @keyframes dt-wiggle {
-    0%,
-    100% {
-      transform: rotate(0deg) scale(1);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Carte qui se soulève */
+    .hover-lift {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
-    20% {
-      transform: rotate(-14deg) scale(1.08);
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px -20px rgb(14 19 47 / 0.32);
+      border-color: rgb(var(--indigo) / 0.55);
     }
-    40% {
-      transform: rotate(12deg) scale(1.08);
+    /* Ligne qui glisse */
+    .hover-slide {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
-    60% {
-      transform: rotate(-7deg);
+    .hover-slide:hover {
+      transform: translateX(6px);
+      background-color: rgb(var(--indigo-pale));
+      border-color: rgb(var(--indigo) / 0.45);
     }
-    80% {
-      transform: rotate(4deg);
+    .hover-slide:hover .hover-pop {
+      transform: scale(1.18) rotate(-6deg);
     }
-  }
-
-  .animate-dt-wiggle {
-    animation: dt-wiggle 0.7s ease-in-out;
+    .hover-pop {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    /* Flèches des boutons et liens */
+    .group svg.lucide-arrow-right {
+      transition: transform 0.2s ease;
+    }
+    .group:hover svg.lucide-arrow-right {
+      transform: translateX(5px);
+    }
+    /* Logo D central */
+    .hub-logo {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .hub-logo:hover {
+      transform: scale(1.1) rotate(-8deg);
+      box-shadow: 0 0 0 10px rgb(var(--indigo) / 0.15), 0 20px 40px -12px rgb(75 79 240 / 0.5);
+    }
+    /* Logos clients : gris au repos, couleur et rebond au survol */
+    .ref-logo {
+      filter: grayscale(1);
+      opacity: 0.85;
+      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ref-logo:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: translateY(-3px) scale(1.08);
+    }
+    /* Soulignement animé des liens de navigation */
+    .nav-link {
+      background-image: linear-gradient(rgb(var(--indigo)), rgb(var(--indigo)));
+      background-repeat: no-repeat;
+      background-position: 12px calc(100% - 4px);
+      background-size: 0% 2px;
+      transition: background-size 0.25s ease, color 0.2s ease;
+    }
+    .nav-link:hover {
+      background-size: calc(100% - 24px) 2px;
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-shimmer::after {
-    display: none;
-  }
-
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }

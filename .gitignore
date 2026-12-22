@@ -24,3 +24,17 @@ reports
 *.sln
 *.sw?
 code_template.zip
+node_modules
+dist
+.env.local
+.DS_Store
+
+# Dossiers et notes internes : ne pas publier
+.netlify
+archive-supabase/
+AUDIT.md
+A-CONFIRMER.md
+CHANGEMENTS.md
+INSPIRATION.md
+PLAN.md
+RAPPORT-FINAL.md

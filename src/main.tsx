@@ -1,22 +1,17 @@
-import { createRoot } from "react-dom/client";
-import "./setup";
-import { bootstrapGeneratedSiteAnalytics } from "./analytics.ts";
-import App from "./App.tsx";
-import { ErrorBoundary } from "react-error-boundary";
-import { ErrorFallback } from "./components/error-boundary/error-fallback";
-import { reportCaughtError } from "./lib/report-caught-error";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+
+import App from "./App";
 import "./index.css";
 
 const container = document.getElementById("root");
+if (!container) throw new Error("Élément #root introuvable.");
 
-if (!container) {
-  throw new Error("Root container #root was not found.");
-}
-
-bootstrapGeneratedSiteAnalytics();
-
-createRoot(container, { onCaughtError: reportCaughtError }).render(
-  <ErrorBoundary FallbackComponent={ErrorFallback}>
+const app = (
+  <StrictMode>
     <App />
-  </ErrorBoundary>,
+  </StrictMode>
 );
+// Les pages prérendues au build sont reprises telles quelles ; la 404 et le mode développement repartent de zéro.
+if (container.hasAttribute("data-prerendered")) hydrateRoot(container, app);
+else createRoot(container).render(app);
